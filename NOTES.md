@@ -3,5 +3,3 @@
 - **Changed:** alias lookup uses `c.lower()`; `min_years` returns `min()`; dedupe key = lowercased company/title + normalized city (so "bangalore"/"Bengaluru" also dedupe).
 - **Added:** `search(jobs, city, role_contains, fresher_only)`, newest first; FastAPI `GET /jobs?city=&q=&fresher_only=` (chose FastAPI for typed query params and the free `/docs` page). Original tests untouched; all 3 pass.
 - **Threw away:** URL-based dedupe (stripping utm params). The test passes on company+title+city, and two different posts can share a URL host. A nested duplicate folder from unzipping.
-- **Limits / not done:** 17 "Senior ..." titles still appear in the fresher feed because their experience says "Fresher". I trust the experience field, but the data looks wrong. "Navi Mumbai" → "Mumbai" is kept from the original aliases but is arguably a different city. "Remote" is treated as a city. No pagination. Deployed on Vercel (serverless), so the first request may be slightly slow.
-- **Result:** 325 posts → 231 after dedupe → 164 in fresher feed.
